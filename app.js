@@ -1550,7 +1550,7 @@ function focusSearch(){if(!state.user)return;
   const o=state.tab==="publish"?state.pub:state;if(!o.pick){o.pick="A";render()}
   const q=$("#q");if(q){q.focus();q.select()}}
 addEventListener("keydown",e=>{
-  if(e.key==="Escape"){const open=$$(".scrim");if(open.length){open.forEach(x=>x.parentNode.removeChild(x));e.preventDefault()}return}
+  if(e.key==="Escape"){const open=$$(".scrim");if(open.length){if($(".scrim.intro")){state.seenIntro=true;save()}open.forEach(x=>x.parentNode.removeChild(x));e.preventDefault()}return}
   if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==="k"){e.preventDefault();closeSheet();focusSearch();return}
   const t=e.target;if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing||t.closest&&t.closest("input,textarea,select,[contenteditable]"))return;
   if(!state.user||$(".scrim"))return;
